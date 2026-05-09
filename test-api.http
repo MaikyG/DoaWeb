@@ -1,0 +1,180 @@
+### API Tests - DoaWeb
+### Use with REST Client extension (VS Code)
+
+@baseUrl = http://localhost:3000/api
+@token = 
+
+###
+### 1. Health Check
+### No authentication required
+GET {{baseUrl}}/health
+
+###
+### 2. CADASTRO - New User
+### Response will contain a token - copy it to @token above
+POST {{baseUrl}}/auth/cadastro
+Content-Type: application/json
+
+{
+  "nome": "Teste User",
+  "email": "teste@example.com",
+  "senha": "senha123",
+  "telefone": "11987654321"
+}
+
+###
+### 3. LOGIN - Get Token
+### Default credentials:
+### Email: maria@email.com | Senha: teste123
+### Email: admin@raizesdobem.org.br | Senha: admin123
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "maria@email.com",
+  "senha": "teste123"
+}
+
+###
+### 4. GET PROFILE
+### Requires authentication
+GET {{baseUrl}}/auth/perfil
+Authorization: Bearer {{token}}
+
+###
+### 5. LIST ALL PROJECTS
+### No authentication required
+GET {{baseUrl}}/projetos
+
+###
+### 6. GET PROJECT DETAILS
+### No authentication required
+GET {{baseUrl}}/projetos/1
+
+###
+### 7. CREATE DONATION
+### Requires authentication
+POST {{baseUrl}}/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "projeto_id": 1,
+  "valor": 100,
+  "metodo_pagamento": "pix",
+  "mensagem": "Quero ajudar este projeto!"
+}
+
+###
+### 8. MY DONATIONS
+### Requires authentication
+GET {{baseUrl}}/doacoes/minhas
+Authorization: Bearer {{token}}
+
+###
+### 9. LIST ALL DONATIONS (ADMIN ONLY)
+### Requires admin token
+GET {{baseUrl}}/doacoes
+Authorization: Bearer {{token}}
+
+###
+### 10. SEND CONTACT MESSAGE
+### No authentication required
+POST {{baseUrl}}/contato
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "email": "joao@email.com",
+  "telefone": "11987654321",
+  "assunto": "Informações sobre projetos",
+  "mensagem": "Gostaria de saber mais sobre como posso ajudar"
+}
+
+###
+### 11. LIST USERS (ADMIN ONLY)
+### Requires admin token
+GET {{baseUrl}}/usuarios
+Authorization: Bearer {{token}}
+
+###
+### 12. GET USER DETAILS
+### Requires authentication (own user or admin)
+GET {{baseUrl}}/usuarios/1
+Authorization: Bearer {{token}}
+
+###
+### 13. UPDATE USER
+### Requires authentication
+PUT {{baseUrl}}/usuarios/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Novo Nome",
+  "telefone": "11999999999"
+}
+
+###
+### 14. UPDATE PASSWORD
+### Requires authentication
+PUT {{baseUrl}}/usuarios/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "senhaAtual": "teste123",
+  "senhaNova": "novaSenha123"
+}
+
+###
+### 15. CREATE PROJECT (ADMIN ONLY)
+### Requires admin token
+POST {{baseUrl}}/projetos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Novo Projeto de Teste",
+  "descricao": "Descrição do novo projeto para testar a API",
+  "categoria": "Educação",
+  "meta": 50000,
+  "imagem_url": "https://example.com/image.jpg"
+}
+
+###
+### 16. UPDATE PROJECT (ADMIN ONLY)
+### Requires admin token
+PUT {{baseUrl}}/projetos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Projeto Atualizado",
+  "descricao": "Nova descrição",
+  "meta": 75000
+}
+
+###
+### 17. MARK CONTACT AS READ (ADMIN ONLY)
+### Requires admin token
+PUT {{baseUrl}}/contato/1/lido
+Authorization: Bearer {{token}}
+
+###
+### 18. LIST CONTACT MESSAGES (ADMIN ONLY)
+### Requires admin token
+GET {{baseUrl}}/contato
+Authorization: Bearer {{token}}
+
+###
+### 19. DEACTIVATE USER (ADMIN ONLY)
+### Requires admin token
+DELETE {{baseUrl}}/usuarios/1
+Authorization: Bearer {{token}}
+
+###
+### 20. DELETE/DEACTIVATE PROJECT (ADMIN ONLY)
+### Requires admin token
+DELETE {{baseUrl}}/projetos/1
+Authorization: Bearer {{token}}

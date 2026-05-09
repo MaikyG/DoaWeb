@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato — Raízes do Bem</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🌱</div>
+      Raízes do Bem
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Início</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="doacao.html">Doe Agora</a>
+      <a href="contato.html" class="active">Contato</a>
+    </div>
+    <div class="nav-actions" id="nav-actions">
+      <a href="auth.html" class="btn btn-outline" style="padding:8px 18px;font-size:14px;">Entrar</a>
+      <a href="doacao.html" class="btn btn-primary" style="padding:8px 18px;font-size:14px;">💚 Doar</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-menu-close">✕</button>
+  <a href="index.html">Início</a>
+  <a href="projetos.html">Projetos</a>
+  <a href="doacao.html">Doe Agora</a>
+  <a href="contato.html">Contato</a>
+  <a href="auth.html" class="btn btn-primary">Entrar / Cadastrar</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="tag" style="background:rgba(255,255,255,0.15);color:white;margin-bottom:16px;">Fale Conosco</div>
+    <h1>Estamos aqui<br>para ajudar</h1>
+    <p>Tem dúvidas, sugestões ou quer se tornar parceiro? Entre em contato!</p>
+  </div>
+</section>
+
+<!-- CONTATO SECTION -->
+<section class="contato-section">
+  <div class="container">
+
+    <!-- INFO -->
+    <div class="contato-info fade-in">
+      <div class="tag">Informações</div>
+      <h2>Como entrar em contato</h2>
+      <p>Nossa equipe está disponível para responder suas perguntas, receber sugestões e discutir parcerias. Respondemos em até 24 horas úteis.</p>
+
+      <div class="contato-items">
+        <div class="contato-item">
+          <div class="contato-item-icon">📍</div>
+          <div>
+            <div class="contato-item-title">Endereço</div>
+            <div class="contato-item-value">Av. Paulista, 1000 — São Paulo, SP<br>CEP: 01310-100</div>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-item-icon">📞</div>
+          <div>
+            <div class="contato-item-title">Telefone</div>
+            <div class="contato-item-value">(11) 4000-0000<br>Segunda a Sexta, 9h às 18h</div>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-item-icon">✉️</div>
+          <div>
+            <div class="contato-item-title">E-mail</div>
+            <div class="contato-item-value">contato@raizesdobem.org.br<br>Respondemos em até 24h úteis</div>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-item-icon">📱</div>
+          <div>
+            <div class="contato-item-title">WhatsApp</div>
+            <div class="contato-item-value">(11) 99000-0000<br>Atendimento rápido</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa Placeholder -->
+      <div style="margin-top:40px;background:var(--bege);border-radius:var(--radius);height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--texto-medio);">
+        <span style="font-size:32px;">📍</span>
+        <span style="font-size:14px;font-weight:500;">Av. Paulista, 1000 — São Paulo</span>
+        <a href="https://maps.google.com" target="_blank" class="btn btn-outline" style="padding:8px 16px;font-size:13px;margin-top:8px;">Ver no Google Maps</a>
+      </div>
+
+      <!-- FAQ -->
+      <div style="margin-top:40px;">
+        <h3 style="font-family:'Fraunces',serif;margin-bottom:20px;">Perguntas frequentes</h3>
+        <div id="faq-list">
+          <div class="faq-item" style="border-bottom:1px solid var(--bege);padding:16px 0;">
+            <button onclick="toggleFaq(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--texto-escuro);cursor:pointer;background:none;border:none;text-align:left;">
+              As doações são dedutiveis do IR?
+              <span style="font-size:20px;transition:transform 0.3s;flex-shrink:0;">+</span>
+            </button>
+            <div style="display:none;padding-top:12px;font-size:14px;color:var(--texto-medio);line-height:1.7;">
+              Sim! A Raízes do Bem é certificada como OSCIP, o que permite que as doações de pessoas jurídicas sejam deduzidas até 2% do lucro operacional. Para pessoas físicas, consulte um contador.
+            </div>
+          </div>
+          <div class="faq-item" style="border-bottom:1px solid var(--bege);padding:16px 0;">
+            <button onclick="toggleFaq(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--texto-escuro);cursor:pointer;background:none;border:none;text-align:left;">
+              Como posso acompanhar minha doação?
+              <span style="font-size:20px;transition:transform 0.3s;flex-shrink:0;">+</span>
+            </button>
+            <div style="display:none;padding-top:12px;font-size:14px;color:var(--texto-medio);line-height:1.7;">
+              Após se cadastrar na plataforma, você acessa seu painel pessoal onde pode ver todas as suas doações, acompanhar o progresso dos projetos e receber relatórios mensais de impacto.
+            </div>
+          </div>
+          <div class="faq-item" style="padding:16px 0;">
+            <button onclick="toggleFaq(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--texto-escuro);cursor:pointer;background:none;border:none;text-align:left;">
+              Posso cancelar uma doação recorrente?
+              <span style="font-size:20px;transition:transform 0.3s;flex-shrink:0;">+</span>
+            </button>
+            <div style="display:none;padding-top:12px;font-size:14px;color:var(--texto-medio);line-height:1.7;">
+              Sim, você pode cancelar doações recorrentes a qualquer momento através do seu painel ou entrando em contato com nosso suporte por e-mail ou WhatsApp.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIO -->
+    <div class="fade-in" style="animation-delay:0.15s">
+      <div class="contato-form">
+        <h3>Envie sua mensagem</h3>
+
+        <form id="form-contato">
+          <div class="form-group">
+            <label class="form-label" for="contato-nome">👤 Nome completo *</label>
+            <input type="text" class="form-input" id="contato-nome" placeholder="Seu nome" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contato-email">✉️ E-mail *</label>
+            <input type="email" class="form-input" id="contato-email" placeholder="seu@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contato-telefone">📱 Telefone (opcional)</label>
+            <input type="tel" class="form-input" id="contato-telefone" placeholder="(11) 99000-0000" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contato-assunto">📌 Assunto</label>
+            <select class="form-select" id="contato-assunto">
+              <option value="">Selecione um assunto...</option>
+              <option value="doacao">Dúvidas sobre doação</option>
+              <option value="parceria">Quero ser parceiro</option>
+              <option value="voluntariado">Quero ser voluntário</option>
+              <option value="imprensa">Imprensa / Mídia</option>
+              <option value="projetos">Informações sobre projetos</option>
+              <option value="outros">Outros</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contato-mensagem">💬 Mensagem *</label>
+            <textarea class="form-textarea" id="contato-mensagem" placeholder="Escreva sua mensagem aqui..." style="min-height:140px;" required></textarea>
+          </div>
+
+          <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:24px;">
+            <input type="checkbox" id="contato-lgpd" style="margin-top:3px;accent-color:var(--verde);" />
+            <label for="contato-lgpd" style="font-size:13px;color:var(--texto-medio);cursor:pointer;">
+              Concordo com a <a href="#" style="color:var(--verde);font-weight:600;">Política de Privacidade</a> e autorizo o uso dos meus dados para resposta a esta mensagem.
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="btn-contato">
+            📨 Enviar mensagem
+          </button>
+        </form>
+      </div>
+
+      <!-- Card "Seja Voluntário" -->
+      <div style="margin-top:24px;background:linear-gradient(135deg,var(--verde-escuro),var(--verde));border-radius:var(--radius);padding:28px;color:white;text-align:center;">
+        <div style="font-size:36px;margin-bottom:12px;">🤝</div>
+        <h3 style="font-family:'Fraunces',serif;color:white;margin-bottom:8px;">Seja voluntário!</h3>
+        <p style="color:rgba(255,255,255,0.75);font-size:14px;margin-bottom:20px;">Junte-se a centenas de voluntários que dedicam seu tempo para transformar vidas.</p>
+        <a href="auth.html?tab=cadastro" class="btn" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);">Quero ser voluntário</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">🌱</div>
+          Raízes do Bem
+        </a>
+        <p>Transformando vidas através de projetos sociais sustentáveis.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="projetos.html">Projetos</a></li>
+          <li><a href="doacao.html">Doe Agora</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Transparência</h4>
+        <ul>
+          <li><a href="#">Relatório Anual</a></li>
+          <li><a href="#">Prestação de Contas</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Redes Sociais</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Raízes do Bem. CNPJ: 00.000.000/0001-00</span>
+      <span>🔒 Doações 100% seguras e transparentes</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/main.js"></script>
+<script>
+function toggleFaq(btn) {
+  const content = btn.nextElementSibling;
+  const icon = btn.querySelector('span');
+  const isOpen = content.style.display === 'block';
+  content.style.display = isOpen ? 'none' : 'block';
+  icon.textContent = isOpen ? '+' : '−';
+  icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+// Validação de LGPD antes do envio
+document.getElementById('form-contato').addEventListener('submit', function(e) {
+  if (!document.getElementById('contato-lgpd').checked) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (typeof showToast === 'function') {
+      showToast('Por favor, aceite a Política de Privacidade para continuar', 'warning');
+    }
+  }
+}, true);
+</script>
+</body>
+</html>

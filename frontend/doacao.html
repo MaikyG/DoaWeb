@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faça sua Doação — Raízes do Bem</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🌱</div>
+      Raízes do Bem
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Início</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="doacao.html" class="active">Doe Agora</a>
+      <a href="contato.html">Contato</a>
+    </div>
+    <div class="nav-actions" id="nav-actions">
+      <a href="auth.html" class="btn btn-outline" style="padding:8px 18px;font-size:14px;">Entrar</a>
+      <a href="doacao.html" class="btn btn-primary" style="padding:8px 18px;font-size:14px;">💚 Doar</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-menu-close">✕</button>
+  <a href="index.html">Início</a>
+  <a href="projetos.html">Projetos</a>
+  <a href="doacao.html">Doe Agora</a>
+  <a href="contato.html">Contato</a>
+  <a href="auth.html" class="btn btn-primary">Entrar / Cadastrar</a>
+</div>
+
+<!-- DOAÇÃO SECTION -->
+<section class="doacao-section">
+  <div class="container">
+
+    <!-- INFO LADO ESQUERDO -->
+    <div class="doacao-info fade-in">
+      <div class="tag">Faça a diferença</div>
+      <h2>Cada doação transforma uma vida real</h2>
+      <p>Sua contribuição vai diretamente para os projetos mais urgentes, sem intermediários. Garantimos total transparência sobre como cada real é utilizado.</p>
+
+      <div class="doacao-beneficios">
+        <div class="doacao-beneficio">
+          <div class="doacao-beneficio-icon">🔒</div>
+          <div>
+            <div class="doacao-beneficio-title">Doação 100% segura</div>
+            <div class="doacao-beneficio-desc">Utilizamos criptografia de ponta para proteger seus dados e pagamentos.</div>
+          </div>
+        </div>
+        <div class="doacao-beneficio">
+          <div class="doacao-beneficio-icon">📊</div>
+          <div>
+            <div class="doacao-beneficio-title">Transparência total</div>
+            <div class="doacao-beneficio-desc">Você pode acompanhar exatamente como sua doação está sendo utilizada.</div>
+          </div>
+        </div>
+        <div class="doacao-beneficio">
+          <div class="doacao-beneficio-icon">🧾</div>
+          <div>
+            <div class="doacao-beneficio-title">Recibo por e-mail</div>
+            <div class="doacao-beneficio-desc">Enviamos confirmação e recibo da doação imediatamente após o processamento.</div>
+          </div>
+        </div>
+        <div class="doacao-beneficio">
+          <div class="doacao-beneficio-icon">🌱</div>
+          <div>
+            <div class="doacao-beneficio-title">Impacto real e mensurável</div>
+            <div class="doacao-beneficio-desc">Relatórios mensais mostram o impacto concreto de cada projeto apoiado.</div>
+          </div>
+        </div>
+        <div class="doacao-beneficio">
+          <div class="doacao-beneficio-icon">❤️</div>
+          <div>
+            <div class="doacao-beneficio-title">Dedutível do IR</div>
+            <div class="doacao-beneficio-desc">Doações para nossa ONG podem ser deduzidas do Imposto de Renda.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selos de confiança -->
+      <div style="margin-top:40px;padding:24px;background:var(--verde-suave);border-radius:var(--radius);display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+        <span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--verde);">Certificações</span>
+        <span style="background:white;padding:8px 16px;border-radius:100px;font-size:12px;font-weight:600;color:var(--verde);">✅ ONG Certificada</span>
+        <span style="background:white;padding:8px 16px;border-radius:100px;font-size:12px;font-weight:600;color:var(--verde);">🔒 SSL Seguro</span>
+        <span style="background:white;padding:8px 16px;border-radius:100px;font-size:12px;font-weight:600;color:var(--verde);">📋 LGPD</span>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIO LADO DIREITO -->
+    <div class="fade-in" style="animation-delay:0.15s">
+      <div class="doacao-form-wrapper">
+        <h3 class="doacao-form-title">💚 Faça sua doação</h3>
+
+        <form id="form-doacao">
+          <!-- Projeto -->
+          <div class="form-group">
+            <label class="form-label" for="projeto-select">🎯 Escolha um projeto para apoiar</label>
+            <select class="form-select" id="projeto-select">
+              <option value="">Selecione um projeto...</option>
+            </select>
+          </div>
+
+          <!-- Valor -->
+          <div class="form-group">
+            <label class="form-label">💰 Valor da doação</label>
+            <div class="valor-opcoes">
+              <button type="button" class="valor-opcao" data-valor="10">R$ 10</button>
+              <button type="button" class="valor-opcao" data-valor="25">R$ 25</button>
+              <button type="button" class="valor-opcao" data-valor="50">R$ 50</button>
+              <button type="button" class="valor-opcao" data-valor="100">R$ 100</button>
+              <button type="button" class="valor-opcao" data-valor="250">R$ 250</button>
+              <button type="button" class="valor-opcao" data-valor="500">R$ 500</button>
+            </div>
+            <div class="valor-custom" style="margin-top:10px;">
+              <span class="valor-custom-prefix">R$</span>
+              <input type="number" class="form-input" id="valor-custom" placeholder="Outro valor..." min="1" step="0.01" />
+            </div>
+          </div>
+
+          <!-- Método de Pagamento -->
+          <div class="form-group">
+            <label class="form-label">💳 Método de pagamento</label>
+            <div class="pagamento-metodos">
+              <button type="button" class="pagamento-metodo" data-metodo="pix">
+                📱 PIX
+              </button>
+              <button type="button" class="pagamento-metodo" data-metodo="cartao">
+                💳 Cartão
+              </button>
+              <button type="button" class="pagamento-metodo" data-metodo="boleto">
+                🧾 Boleto
+              </button>
+              <button type="button" class="pagamento-metodo" data-metodo="transferencia">
+                🏦 Transferência
+              </button>
+            </div>
+          </div>
+
+          <!-- Campos de Cartão (ocultos por padrão) -->
+          <div id="campos-cartao" style="display:none;">
+            <div class="form-group">
+              <label class="form-label" for="cartao-numero">Número do cartão</label>
+              <input type="text" class="form-input" id="cartao-numero" placeholder="0000 0000 0000 0000" maxlength="19" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="cartao-validade">Validade</label>
+                <input type="text" class="form-input" id="cartao-validade" placeholder="MM/AA" maxlength="5" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cartao-cvv">CVV</label>
+                <input type="text" class="form-input" id="cartao-cvv" placeholder="123" maxlength="4" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cartao-nome">Nome no cartão</label>
+              <input type="text" class="form-input" id="cartao-nome" placeholder="Seu nome completo" />
+            </div>
+          </div>
+
+          <!-- Mensagem opcional -->
+          <div class="form-group">
+            <label class="form-label" for="mensagem-doacao">💬 Mensagem de apoio (opcional)</label>
+            <textarea class="form-textarea" id="mensagem-doacao" placeholder="Deixe uma mensagem de incentivo para a equipe e beneficiários..."></textarea>
+          </div>
+
+          <!-- Resumo -->
+          <div style="background:var(--verde-suave);border-radius:var(--radius-sm);padding:16px;margin-bottom:24px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:14px;color:var(--verde);font-weight:500;">Total da doação:</span>
+              <span style="font-family:'Fraunces',serif;font-size:1.8rem;font-weight:700;color:var(--verde);" id="resumo-valor">R$ 50,00</span>
+            </div>
+            <p style="font-size:12px;color:var(--verde-medio);margin-top:4px;">✅ 100% do valor vai para o projeto escolhido</p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="btn-doar">
+            💚 Confirmar doação
+          </button>
+
+          <p style="text-align:center;font-size:12px;color:var(--texto-claro);margin-top:16px;">
+            🔒 Pagamento processado com segurança.<br>
+            Não armazenamos dados do cartão.
+          </p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL DE SUCESSO -->
+<div class="modal-overlay" id="modal-sucesso">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h3>Doação realizada com sucesso!</h3>
+    <p>
+      Sua doação de <strong id="modal-valor">R$ 50,00</strong> foi registrada.<br>
+      Em breve você receberá um e-mail de confirmação.<br><br>
+      <em style="color:var(--verde);">Obrigado por transformar vidas! 💚</em>
+    </p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="document.getElementById('modal-sucesso').classList.remove('active')">Fechar</button>
+      <a href="projetos.html" class="btn btn-primary">Ver projetos</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">🌱</div>
+          Raízes do Bem
+        </a>
+        <p>Transformando vidas através de projetos sociais sustentáveis.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="projetos.html">Projetos</a></li>
+          <li><a href="doacao.html">Doe Agora</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Transparência</h4>
+        <ul>
+          <li><a href="#">Relatório Anual</a></li>
+          <li><a href="#">Prestação de Contas</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="contato.html">Fale conosco</a></li>
+          <li><a href="mailto:contato@raizesdobem.org.br">contato@raizesdobem.org.br</a></li>
+          <li><a href="tel:+551140000000">(11) 4000-0000</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Raízes do Bem. CNPJ: 00.000.000/0001-00</span>
+      <span>🔒 Doações 100% seguras e transparentes</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/main.js"></script>
+<script>
+  // Máscara de cartão
+  document.getElementById('cartao-numero')?.addEventListener('input', function() {
+    let val = this.value.replace(/\D/g, '').substring(0, 16);
+    this.value = val.replace(/(.{4})/g, '$1 ').trim();
+  });
+
+  document.getElementById('cartao-validade')?.addEventListener('input', function() {
+    let val = this.value.replace(/\D/g, '').substring(0, 4);
+    if (val.length >= 2) val = val.substring(0, 2) + '/' + val.substring(2);
+    this.value = val;
+  });
+</script>
+</body>
+</html>

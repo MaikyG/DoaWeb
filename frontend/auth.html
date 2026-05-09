@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar / Cadastrar — Raízes do Bem</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <!-- Logo -->
+      <div class="auth-logo">
+        <a href="index.html">
+          <div class="auth-logo-icon">🌱</div>
+          <div class="auth-logo-name">Raízes do Bem</div>
+        </a>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-tab="login">Entrar</div>
+        <div class="auth-tab" data-tab="cadastro">Criar conta</div>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <div id="form-login-wrapper">
+        <p class="auth-subtitle">Bem-vindo de volta! Entre na sua conta.</p>
+        <form id="form-login">
+          <div class="form-group">
+            <label class="form-label" for="login-email">✉️ E-mail</label>
+            <input type="email" class="form-input" id="login-email" placeholder="seu@email.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-senha">🔒 Senha</label>
+            <div style="position:relative;">
+              <input type="password" class="form-input" id="login-senha" placeholder="Sua senha" required autocomplete="current-password" />
+              <button type="button" onclick="toggleSenha('login-senha', this)"
+                style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--texto-claro);font-size:16px;">
+                👁
+              </button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+            <a href="#" style="font-size:13px;color:var(--verde);font-weight:500;">Esqueci minha senha</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="btn-login" style="padding:14px;">
+            Entrar na conta
+          </button>
+        </form>
+        <div class="auth-switch">
+          Não tem conta? <a href="#" onclick="switchTab('cadastro')">Criar gratuitamente</a>
+        </div>
+      </div>
+
+      <!-- FORM CADASTRO -->
+      <div id="form-cadastro-wrapper" style="display:none;">
+        <p class="auth-subtitle">Crie sua conta e comece a fazer a diferença!</p>
+        <form id="form-cadastro">
+          <div class="form-group">
+            <label class="form-label" for="cadastro-nome">👤 Nome completo</label>
+            <input type="text" class="form-input" id="cadastro-nome" placeholder="Seu nome completo" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cadastro-email">✉️ E-mail</label>
+            <input type="email" class="form-input" id="cadastro-email" placeholder="seu@email.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cadastro-telefone">📱 Telefone (opcional)</label>
+            <input type="tel" class="form-input" id="cadastro-telefone" placeholder="(11) 99000-0000" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cadastro-senha">🔒 Senha</label>
+            <div style="position:relative;">
+              <input type="password" class="form-input" id="cadastro-senha" placeholder="Mínimo 6 caracteres" required autocomplete="new-password" />
+              <button type="button" onclick="toggleSenha('cadastro-senha', this)"
+                style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--texto-claro);font-size:16px;">
+                👁
+              </button>
+            </div>
+            <!-- Força da senha -->
+            <div id="senha-strength" style="margin-top:8px;display:none;">
+              <div style="height:4px;background:var(--bege);border-radius:4px;overflow:hidden;">
+                <div id="senha-strength-bar" style="height:100%;width:0;border-radius:4px;transition:all 0.3s;"></div>
+              </div>
+              <span id="senha-strength-label" style="font-size:11px;color:var(--texto-claro);"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cadastro-confirmar">🔒 Confirmar senha</label>
+            <input type="password" class="form-input" id="cadastro-confirmar" placeholder="Repita a senha" required autocomplete="new-password" />
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:24px;">
+            <input type="checkbox" id="cadastro-termos" style="margin-top:3px;accent-color:var(--verde);" required />
+            <label for="cadastro-termos" style="font-size:13px;color:var(--texto-medio);cursor:pointer;">
+              Concordo com os <a href="#" style="color:var(--verde);font-weight:600;">Termos de Uso</a> e a
+              <a href="#" style="color:var(--verde);font-weight:600;">Política de Privacidade</a>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="btn-cadastro" style="padding:14px;">
+            Criar conta gratuita
+          </button>
+        </form>
+        <div class="auth-switch">
+          Já tem conta? <a href="#" onclick="switchTab('login')">Entrar agora</a>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div style="text-align:center;margin-top:24px;font-size:12px;color:var(--texto-claro);">
+        🔒 Seus dados estão protegidos pela LGPD
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/main.js"></script>
+<script>
+function switchTab(tab) {
+  const loginWrapper = document.getElementById('form-login-wrapper');
+  const cadastroWrapper = document.getElementById('form-cadastro-wrapper');
+  const tabs = document.querySelectorAll('.auth-tab');
+
+  tabs.forEach(t => t.classList.remove('active'));
+  document.querySelector(`.auth-tab[data-tab="${tab}"]`).classList.add('active');
+
+  if (tab === 'login') {
+    loginWrapper.style.display = 'block';
+    cadastroWrapper.style.display = 'none';
+  } else {
+    loginWrapper.style.display = 'none';
+    cadastroWrapper.style.display = 'block';
+  }
+}
+
+function toggleSenha(id, btn) {
+  const input = document.getElementById(id);
+  input.type = input.type === 'password' ? 'text' : 'password';
+  btn.textContent = input.type === 'password' ? '👁' : '🙈';
+}
+
+// Verificador de força de senha
+document.getElementById('cadastro-senha')?.addEventListener('input', function() {
+  const val = this.value;
+  const bar = document.getElementById('senha-strength-bar');
+  const label = document.getElementById('senha-strength-label');
+  const wrapper = document.getElementById('senha-strength');
+
+  if (!val) { wrapper.style.display = 'none'; return; }
+  wrapper.style.display = 'block';
+
+  let score = 0;
+  if (val.length >= 6) score++;
+  if (val.length >= 10) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+
+  const levels = [
+    { color: '#e53e3e', text: 'Muito fraca', width: '20%' },
+    { color: '#dd6b20', text: 'Fraca', width: '40%' },
+    { color: '#d69e2e', text: 'Regular', width: '60%' },
+    { color: '#38a169', text: 'Forte', width: '80%' },
+    { color: '#276749', text: 'Muito forte', width: '100%' },
+  ];
+
+  const level = levels[Math.min(score - 1, 4)] || levels[0];
+  bar.style.background = level.color;
+  bar.style.width = level.width;
+  label.textContent = level.text;
+  label.style.color = level.color;
+});
+
+// Override das tabs para usar a função local
+document.querySelectorAll('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+});
+
+// Checar parâmetro URL
+const params = new URLSearchParams(window.location.search);
+if (params.get('tab') === 'cadastro') switchTab('cadastro');
+
+// Se já logado, redirecionar
+const user = localStorage.getItem('ong_user');
+if (user) window.location.href = 'index.html';
+</script>
+</body>
+</html>

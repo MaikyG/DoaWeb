@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projetos — Raízes do Bem</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🌱</div>
+      Raízes do Bem
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Início</a>
+      <a href="projetos.html" class="active">Projetos</a>
+      <a href="doacao.html">Doe Agora</a>
+      <a href="contato.html">Contato</a>
+    </div>
+    <div class="nav-actions" id="nav-actions">
+      <a href="auth.html" class="btn btn-outline" style="padding:8px 18px;font-size:14px;">Entrar</a>
+      <a href="doacao.html" class="btn btn-primary" style="padding:8px 18px;font-size:14px;">💚 Doar</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-menu-close">✕</button>
+  <a href="index.html">Início</a>
+  <a href="projetos.html">Projetos</a>
+  <a href="doacao.html">Doe Agora</a>
+  <a href="contato.html">Contato</a>
+  <a href="auth.html" class="btn btn-primary">Entrar / Cadastrar</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="tag" style="background:rgba(255,255,255,0.15);color:white;margin-bottom:16px;">Nossas Iniciativas</div>
+    <h1>Projetos que<br>transformam vidas</h1>
+    <p>Conheça cada iniciativa, acompanhe o progresso e escolha qual apoiar.</p>
+  </div>
+</section>
+
+<!-- FILTROS -->
+<div class="filtros">
+  <div class="container">
+    <span style="font-size:14px;font-weight:600;color:var(--texto-medio);margin-right:8px;">Filtrar por:</span>
+    <button class="filtro-btn active" data-filtro="todos">Todos</button>
+    <button class="filtro-btn" data-filtro="Educação">Educação</button>
+    <button class="filtro-btn" data-filtro="Saúde">Saúde</button>
+    <button class="filtro-btn" data-filtro="Habitação">Habitação</button>
+    <button class="filtro-btn" data-filtro="Saneamento">Saneamento</button>
+    <button class="filtro-btn" data-filtro="Cultura">Cultura</button>
+  </div>
+</div>
+
+<!-- PROJETOS -->
+<section class="projetos-full">
+  <div class="container">
+    <div class="projetos-full-grid" id="projetos-full-grid">
+      <!-- Carregado via JS -->
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container fade-in">
+    <div class="tag">Seja parte da mudança</div>
+    <h2>Pronto para apoiar um projeto?</h2>
+    <p>Toda contribuição faz a diferença. Doe agora e veja seu impacto em tempo real.</p>
+    <div class="btn-group">
+      <a href="doacao.html" class="btn btn-primary btn-lg">💚 Fazer uma doação</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">🌱</div>
+          Raízes do Bem
+        </a>
+        <p>Transformando vidas através de projetos sociais sustentáveis.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link">f</a>
+          <a href="#" class="footer-social-link">in</a>
+          <a href="#" class="footer-social-link">ig</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="projetos.html">Projetos</a></li>
+          <li><a href="doacao.html">Doe Agora</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Projetos</h4>
+        <ul>
+          <li><a href="#">Educação</a></li>
+          <li><a href="#">Saúde</a></li>
+          <li><a href="#">Habitação</a></li>
+          <li><a href="#">Saneamento</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Transparência</h4>
+        <ul>
+          <li><a href="#">Relatório Anual</a></li>
+          <li><a href="#">Prestação de Contas</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Raízes do Bem. CNPJ: 00.000.000/0001-00</span>
+      <span>🔒 Doações 100% seguras</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/main.js"></script>
+<script>
+  // Projetos estáticos extras para demo (quando API offline)
+  const PROJETOS_EXTRA = [
+    { nome: 'Arte na Comunidade', desc: 'Oficinas de arte, música e teatro para jovens em risco, desenvolvendo talentos e afastando-os da violência.', meta: 45000, arrecadado: 28000, cat: 'Cultura', emoji: '🎨' },
+    { nome: 'Saúde para Todos', desc: 'Atendimento médico e odontológico gratuito para comunidades sem acesso a serviços de saúde básicos.', meta: 150000, arrecadado: 98000, cat: 'Saúde', emoji: '⚕️' },
+    { nome: 'Geração de Renda', desc: 'Capacitação profissional e apoio ao empreendedorismo para mulheres chefes de família em situação de vulnerabilidade.', meta: 60000, arrecadado: 41000, cat: 'Trabalho', emoji: '💼' },
+  ];
+</script>
+</body>
+</html>

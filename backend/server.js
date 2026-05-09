@@ -27,7 +27,7 @@ const PORT = process.env.PORT || 3000;
 
 // CORS - Permitir requisições do frontend
 app.use(cors({
-  origin: ['http://localhost:5500', 'http://localhost:8000', 'http://localhost:3000'], // Dev e produção
+  origin: ['http://localhost:5500', 'http://localhost:8000', 'http://localhost:3000', 'https://doa-web-bice.vercel.app'], // Dev e produção
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],

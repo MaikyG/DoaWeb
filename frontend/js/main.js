@@ -3,7 +3,7 @@
 // Arquivo: main.js — Lógica principal do frontend
 // ============================================================
 
-const API_BASE = 'http://localhost:3000/api';
+const API_BASE = 'https://doaweb-api.onrender.com/api';
 
 // ---- Estado Global ----
 const state = {
